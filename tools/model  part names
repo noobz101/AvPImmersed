@@ -1,0 +1,181 @@
+--- PULSE RIFLE ---
+Root
+  Camera Root
+  pulse_crossbk
+    dum flash
+    pulse mag
+    ptrig palm
+      ptrig little fing
+      pend of lil fing
+      ptrig sec fing
+      ptrig sec fing end
+      ptrig mid fing
+      ptrig mid end
+      ptrigger finger end
+      ptrigger finger
+      ptrig thumb
+      ptrigger arm
+    pulse_KCHG
+      ppump palm
+        ppump arm
+        ppump index fing
+        ppump middle fing
+        ppump thumb
+        ppump sec fing
+        ppump little fing
+
+--- AKIMBO PISTOL ---
+Root
+  L Pistol
+    L Pistol Barrel
+    L Pistol Hammer
+    L Pistol Mag
+    L Pistol Slide
+    L Pistol arm
+      L Pistol index fing
+      L Pistol little fing
+      L Pistol middle fing
+      L Pistol sec fing
+      L Pistol thumb
+    Dum Flash L
+    Dum L Pistol round
+  R Pistol
+    R Pistol Hammer
+    R Pistol Mag
+    R Pistol Barrel
+    R Pistol Slide
+    R Pistol arm
+      R Pistol middle fing
+      R Pistol little fing
+      R Pistol index fing
+      R Pistol sec fing
+      R Pistol thumb
+    Dum Flash
+    Dum R Pistol round
+  Camera Root
+
+--- PISTOL ---
+Root
+  R Pistol
+    R Pistol Hammer
+    R Pistol Mag
+    R Pistol Barrel
+    R Pistol Slide
+    gpump palm
+      gpump thumb
+      gpump sec fing
+      gpump little fing
+      gpump middle fing
+      gpump index fing
+    R Pistol arm
+      R Pistol middle fing
+      R Pistol little fing
+      R Pistol index fing
+      R Pistol sec fing
+      R Pistol thumb
+    Dum Flash
+    Dum R Pistol round
+  Camera Root
+
+--- SADAR ---
+Root
+  SD body
+    SD Door
+    SD hinge
+      SD sight
+    SD pop up
+    sadar left palm
+      sadar left  little fing
+      Sadar left  thumb
+      sadar left sec fing
+      sadar left index fing
+      sadar left middle fing
+    SADAR right trig fing
+      SADAR right trig fing end
+    SADAR right thumb
+    SADAR right little finger
+      Sadar right little finger end
+    SADAR right mid fing
+      SADAR right mid end
+    SADAR right sec fing
+      SADAR right sec fing end
+    dum flash
+  Camera Root
+
+--- idk actually ---
+Root
+  Camera Root
+  minigun
+    dum flash
+    ring
+    button
+    spew
+
+--- MINIGUN ---
+Root
+  Camera Root
+  pull
+    dum flash
+    gtrig palm
+      gtrigger arm
+      gtrig thumb
+      gtrig little fing
+      gtrig sec fing
+        gtrig sec fing end
+      gtrig mid fing
+        gtrig mid end
+      gtrigger finger
+        gtrigger finger end
+    barrelow
+      gpump palm
+        gpump arm
+        gpump little fing
+        gpump sec fing
+        gpump middle fing
+        gpump index fing
+        gpump thumb
+    barr
+      bulletF
+      bulletB
+      bulletC
+      bulletE
+      bulletD
+      bulletA
+
+--- FLAMETHROWER ---
+Root
+  barrel
+    can
+    flmtrig palm
+      flmtrig thumb
+      flmtrigger arm
+      flmtrigger finger
+        flmtrigger finger end
+      flmtrig mid fing
+        flmtrig mid end
+      flmtrig sec fing
+        flmtrig sec fing end
+      flmtrig little fing
+        flmend of lil fing
+    flmpump palm
+      flmpump little fing
+      flmpump sec fing
+      flmpump middle fing
+      flmpump index fing
+      flmpump thumb
+      flmpump arm
+    dum flash
+  Camera Root
+
+--- SMARTGUN ---
+Root
+  Camera Root
+  front
+    dum flash
+    Cylinder
+    srtpump palm
+      srtpump index fing
+      srtpump middle fing
+      srtpump sec fing
+      srtpump little fing
+      SMART THUMB

@@ -1936,7 +1936,42 @@ int main(int argc, char *argv[])
 
 					UpdateGame();
 
+					// ----
+
+					extern int NormalFrameTime;
+					extern int curEye;
+
+					extern void SecondFlushD3DZBuffer(void);
+					extern void LightBlockDeallocation(void);
+					extern void HandleParticleSystem(void);
+					extern void RenderGrapplingHook(void);
+
+					int savedFrameTime = NormalFrameTime;
+					int halfWidth = ViewportWidth / 2;
+
+
+					// left
+					curEye = 0;
+					pglViewport(0, 0, halfWidth, ViewportHeight);
 					AvpShowViews();
+					HandleParticleSystem();
+					RenderGrapplingHook();
+					SecondFlushD3DZBuffer();
+
+					// right
+					curEye = 1;
+					NormalFrameTime = 0;
+					pglViewport(halfWidth, 0, halfWidth, ViewportHeight);
+					AvpShowViews();
+					HandleParticleSystem();
+					RenderGrapplingHook();
+					SecondFlushD3DZBuffer();
+
+					NormalFrameTime = savedFrameTime;
+					curEye = 0;
+					pglViewport(0, 0, ViewportWidth, ViewportHeight);
+
+					// ----
 
 					MaintainHUD();
 

@@ -300,11 +300,11 @@ void MaintainHUD(void)
 //	RenderSmokeTest();
 	PlatformSpecificEnteringHUD();
 	
-	if (ScanDrawMode != ScanDrawDirectDraw)
-	{
-		HandleParticleSystem();
-	}
-	RenderGrapplingHook();
+	// if (ScanDrawMode != ScanDrawDirectDraw)
+	// {
+	// 	HandleParticleSystem();
+	// }
+	// RenderGrapplingHook();
 	
 	SecondFlushD3DZBuffer();
 

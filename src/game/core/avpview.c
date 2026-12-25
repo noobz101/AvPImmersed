@@ -817,14 +817,28 @@ void ReflectObject(DISPLAYBLOCK *dPtr)
 }
 
 void CheckIfMirroringIsRequired(void);
+
+int curEye = 0; /*0 left | 1 right */
+
 void AvpShowViews(void)
 {
 	FlushD3DZBuffer();
 
-	UpdateAllFMVTextures();
+	if (curEye == 0)
+	{
+		UpdateAllFMVTextures();
+	}
 
 	/* Update attached object positions and orientations etc. */
 	UpdateCamera();
+
+	int ofst = curEye ? 32 : -32;
+	VECTORCH *pos = &Global_VDB_Ptr->VDB_World;
+	MATRIXCH *m = &Global_VDB_Ptr->VDB_Mat;
+
+	pos->vx += MUL_FIXED(m->mat11, ofst);
+	pos->vy += MUL_FIXED(m->mat21, ofst);
+	pos->vz += MUL_FIXED(m->mat31, ofst);
 
 	/* Initialise the global VMA */
 	//	GlobalAmbience=655;
@@ -854,7 +868,11 @@ void AvpShowViews(void)
 #endif
 
 	/* Do lights */
-	UpdateRunTimeLights();
+	if (curEye == 0)
+	{
+		UpdateRunTimeLights();
+	}
+
 	if (AvP.PlayerType == I_Alien)
 	{
 		MakeLightElement(&Player->ObWorld, LIGHTELEMENT_ALIEN_TEETH);
@@ -876,7 +894,12 @@ void AvpShowViews(void)
 	}
 
 	/* update players weapon */
-	UpdateWeaponStateMachine();
+	if (curEye == 0)
+	{
+		UpdateWeaponStateMachine();
+	}
+	// UpdateWeaponStateMachine();
+
 	/* lights associated with the player may have changed */
 	UpdateObjectLights(Player);
 	RenderingLightCachePrepared = 0;

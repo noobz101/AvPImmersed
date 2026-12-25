@@ -37,6 +37,7 @@
 #include "sfx.h"
 #include "dxlog.h"
 #include <math.h>
+#include <stdio.h>
 
 #define AUTODETECT 1
 #define ADD_ELEVATION_OFFSETS 1
@@ -69,6 +70,15 @@ int GlobalLevelOfDetail_Hierarchical;
 STRATEGYBLOCK *Global_HModel_Sptr;
 HMODELCONTROLLER *Global_Controller_Ptr;
 static DISPLAYBLOCK *Global_HModel_DispPtr;
+
+static void DumpSections(SECTION *s, int depth)
+{
+	printf("%*s%s\n", depth * 2, "", s->Section_Name ? s->Section_Name : "(unnamed)");
+
+	if (s->Children)
+		for (SECTION **c = s->Children; *c; c++)
+			DumpSections(*c, depth + 1);
+}
 
 DAMAGEBLOCK Default_Damageblock = {
 	5,	/* Health */
@@ -524,6 +534,10 @@ void Create_HModel(HMODELCONTROLLER *controller,SECTION *root) {
 
 	/* Connects sequence to controller and must generate 
 	the list of section_data structures. */
+
+	// Hi im new here im adding a  print loll
+	printf("--- NEW MODEL ---\n");
+	DumpSections(root, 0);
 
 	GLOBALASSERT(root); /* Stop messin' about... */
 
