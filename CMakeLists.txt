@@ -474,3 +474,11 @@ ENDIF(OPENGL_TYPE STREQUAL "OPENGLES2")
 IF(WIN32)
   TARGET_LINK_LIBRARIES(avp shlwapi winmm)
 ENDIF()
+
+find_package(OpenXR REQUIRED)
+find_package(OpenGL REQUIRED)
+find_package(X11 REQUIRED)
+
+target_sources(avp PRIVATE src/vr/vr.c)
+
+target_link_libraries(avp X11::X11 OpenGL::GL OpenXR::openxr_loader)

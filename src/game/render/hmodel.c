@@ -71,14 +71,14 @@ STRATEGYBLOCK *Global_HModel_Sptr;
 HMODELCONTROLLER *Global_Controller_Ptr;
 static DISPLAYBLOCK *Global_HModel_DispPtr;
 
-static void DumpSections(SECTION *s, int depth)
-{
-	printf("%*s%s\n", depth * 2, "", s->Section_Name ? s->Section_Name : "(unnamed)");
-
-	if (s->Children)
-		for (SECTION **c = s->Children; *c; c++)
-			DumpSections(*c, depth + 1);
-}
+// static void DumpSections(SECTION *s, int depth)
+// {
+// 	printf("%*s%s\n", depth * 2, "", s->Section_Name ? s->Section_Name : "(unnamed)");
+//
+// 	if (s->Children)
+// 		for (SECTION **c = s->Children; *c; c++)
+// 			DumpSections(*c, depth + 1);
+// }
 
 DAMAGEBLOCK Default_Damageblock = {
 	5,	/* Health */
@@ -536,8 +536,8 @@ void Create_HModel(HMODELCONTROLLER *controller,SECTION *root) {
 	the list of section_data structures. */
 
 	// Hi im new here im adding a  print loll
-	printf("--- NEW MODEL ---\n");
-	DumpSections(root, 0);
+	// printf("--- NEW MODEL ---\n");
+	// DumpSections(root, 0);
 
 	GLOBALASSERT(root); /* Stop messin' about... */
 

@@ -93,6 +93,10 @@ extern unsigned char KeyboardInput[MAX_NUMBER_OF_INPUT_KEYS];
 extern unsigned char GotAnyKey;
 extern int NormalFrameTime;
 
+extern void vr_init(void);
+extern void vr_frame(int w, int h);
+extern int vrStereo;
+
 SDL_Window *window;
 SDL_GLContext context;
 SDL_Surface *surface;
@@ -363,11 +367,11 @@ unsigned char *GetScreenShot24(int *width, int *height)
 
 #if 0
 	Uint16 redtable[256], greentable[256], bluetable[256];
-	
+
 	if (SDL_GetGammaRamp(redtable, greentable, bluetable) != -1) {
 		unsigned char *ptr;
 		int i;
-		
+
 		ptr = buf;
 		for (i = 0; i < surface->w*surface->h; i++) {
 			ptr[i*3+0] = redtable[ptr[i*3+0]]>>8;
@@ -535,6 +539,7 @@ static void ApplySelectedVideoMode(void)
 	AppliedVideoMode = CurrentVideoMode;
 	if (pglViewport != NULL)
 		pglViewport(0, 0, ViewportWidth, ViewportHeight);
+	    vrStereo = 1;
 	ResetMouseLookInputState();
 }
 
@@ -602,6 +607,8 @@ char *GetVideoModeDescription3()
 
 int InitSDL()
 {
+    SDL_SetHint(SDL_HINT_VIDEO_DRIVER, "x11");
+
 	if (SDL_Init(SDL_INIT_VIDEO) < 0)
 	{
 		fprintf(stderr, "SDL Init failed: %s\n", SDL_GetError());
@@ -617,42 +624,42 @@ int InitSDL()
 	SDL_AvailableVideoModes = SDL_ListModes(NULL, SDL_WINDOW_FULLSCREEN | SDL_WINDOW_OPENGL);
 	if (SDL_AvailableVideoModes == NULL)
 		return -1;
-	
+
 	if (SDL_AvailableVideoModes != (SDL_Rect **)-1) {
 		int i, j, foundit;
-		
+
 		foundit = 0;
 		for (i = 0; i < TotalVideoModes; i++) {
 			SDL_Rect **modes = SDL_AvailableVideoModes;
-			
+
 			for (j = 0; modes[j]; j++) {
 				if (modes[j]->w >= VideoModeList[i].w &&
 				    modes[j]->h >= VideoModeList[i].h) {
 					if (SDL_VideoModeOK(VideoModeList[i].w, VideoModeList[i].h, 16, SDL_FULLSCREEN | SDL_OPENGL)) {
 						/* assume SDL isn't lying to us */
 						VideoModeList[i].available = 1;
-						
+
 						foundit = 1;
 					}
 					break;
 				}
-			}			
-		}		
+			}
+		}
 		if (foundit == 0)
 			return -1;
 	} else {
 		int i, foundit;
-		
+
 		foundit = 0;
 		for (i = 0; i < TotalVideoModes; i++) {
 			if (SDL_VideoModeOK(VideoModeList[i].w, VideoModeList[i].h, 16, SDL_FULLSCREEN | SDL_OPENGL)) {
 				/* assume SDL isn't lying to us */
 				VideoModeList[i].available = 1;
-				
+
 				foundit = 1;
 			}
 		}
-		
+
 		if (foundit == 0)
 			return -1;
 	}
@@ -1623,6 +1630,7 @@ void InGameFlipBuffers()
 #if !defined(NDEBUG)
 	check_for_errors();
 #endif
+    { int w, h; SDL_GetWindowSizeInPixels(window, &w, &h); vr_frame(w, h); }
 	SDL_GL_SwapWindow(window);
 }
 
@@ -1720,7 +1728,7 @@ void FlipBuffers()
 #if !defined(NDEBUG)
 	check_for_errors();
 #endif
-
+    { int w, h; SDL_GetWindowSizeInPixels(window, &w, &h); vr_frame(w, h); }
 	SDL_GL_SwapWindow(window);
 }
 
@@ -1834,6 +1842,7 @@ int main(int argc, char *argv[])
 	WindowWidth = VideoModeList[CurrentVideoMode].w;
 	WindowHeight = VideoModeList[CurrentVideoMode].h;
 	SetOGLVideoMode(0, 0);
+	vr_init(); // starts vr initialization
 	SetSoftVideoMode(640, 480, 16);
 
 	InitialVideoMode();
